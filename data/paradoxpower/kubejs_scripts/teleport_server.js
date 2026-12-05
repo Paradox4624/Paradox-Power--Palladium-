@@ -1,4 +1,5 @@
 const FlightHandler = Java.loadClass('net.threetag.palladium.entity.FlightHandler');
+const ClientboundUpdateMobEffectPacket = Java.loadClass('net.minecraft.network.protocol.game.ClientboundUpdateMobEffectPacket');
 
 //every 2 seconds, check the players current dimension and if not already listed, add the dimension to the list of visited dimensions.
 //also record the dimension as the last visited dimension if it isnt paradoxpower:the_inbetween
@@ -22,6 +23,22 @@ PlayerEvents.tick(event => {
         visited.push(dim);
         event.player.persistentData.paradoxpower_visiteddims = visited;
     }
+});
+
+NetworkEvents.dataReceived('paradoxpower_sync_dimension_change', event => {
+    let player = event.player;
+    if (!player) return;
+
+    // 1. Sync Health, Food, and XP
+    player.resetSentInfo();
+
+    // 2. Sync Inventory & Held Items
+    player.inventoryMenu.broadcastFullState();
+
+    // 3. Re-send all active Potion Effects to the client HUD
+    player.activeEffects.forEach(effectInstance => {
+        player.connection.send(new ClientboundUpdateMobEffectPacket(player.id, effectInstance));
+    });
 });
 
 //temporary command for debugging
@@ -147,7 +164,7 @@ ServerEvents.commandRegistry(event => {
 //level tick script to update portals and do any teleporting. only run on every 3rd tick.
 LevelEvents.tick(event => {
     const { level } = event
-    if (level.clientSide || level.time % 3 !== 0) return
+    if (level.isClientSide() || level.time % 3 !== 0) return
 
     // Find all portal entities in the loaded level
     let portals = level.getEntities().filter(e => e.tags.contains('paradoxpower_portal'))
@@ -293,7 +310,7 @@ LevelEvents.tick(event => {
 LevelEvents.tick(event => {
     const { level, server } = event;
 
-    if (level.time % 10 !== 0) return;
+    if (level.isClientSide() || level.time % 10 !== 0) return;
     if (level.dimension.toString() !== 'paradoxpower:the_inbetween') return;
 
     const overworld = server.getLevel('minecraft:overworld');

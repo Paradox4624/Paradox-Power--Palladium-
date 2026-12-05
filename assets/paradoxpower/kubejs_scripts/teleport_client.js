@@ -1,4 +1,6 @@
 const FlightHandler = Java.loadClass('net.threetag.palladium.entity.FlightHandler');
+const ReceivingLevelScreen = Java.loadClass('net.minecraft.client.gui.screens.ReceivingLevelScreen')
+
 
 global.px.checkAndChangeFlightCounter = 0;
 
@@ -31,6 +33,15 @@ global.px.checkAndChangeFlight = function (event) {
     }
 }
 
+global.px.changeDimensionReadyForUpdate = function (event) {
+    let screen = Client.screen
+
+    if (screen instanceof ReceivingLevelScreen) {
+        Client.scheduleInTicks(1, () => { global.px.changeDimensionReadyForUpdate(event) })
+    } else {
+        Client.player.sendData('paradoxpower_sync_dimension_change', {});
+    }
+}
 
 NetworkEvents.dataReceived('paradoxpower_enable_Flight', event => {
     //set timeout counter and attempt to change flight type on client side
@@ -38,6 +49,9 @@ NetworkEvents.dataReceived('paradoxpower_enable_Flight', event => {
     global.px.checkAndChangeFlight(event);
 });
 
+NetworkEvents.dataReceived('paradoxpower_sync_dimension_change', event => {
+    global.px.changeDimensionReadyForUpdate(event);
+});
 
 NetworkEvents.dataReceived('paradoxpower_debug_check', event => {
     if (!event) return;

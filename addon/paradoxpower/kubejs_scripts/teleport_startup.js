@@ -136,7 +136,12 @@ global.px.teleportTo = function (entity, sourceBlock, sourceDim, destBlock, dest
     const blockCenteringOffset = 0.5;
     const blockYOffset = 1;
 
-    entity.teleportTo(destDim, destBlock.x + blockCenteringOffset, destBlock.y + blockYOffset, destBlock.z + blockCenteringOffset, [], entity.yaw, entity.pitch)
+    entity.teleportTo(destDim, destBlock.x + blockCenteringOffset, destBlock.y + blockYOffset, destBlock.z + blockCenteringOffset, [], entity.yaw, entity.pitch);
+
+    entity.server.scheduleInTicks(1, () => {
+        entity.sendData('paradoxpower_sync_dimension_change', {});
+    });
+
 
     //spawn paricles are source and destination
     sourceDim.spawnParticles('minecraft:dust 0.6 0.3 0.9 0.5', true,
@@ -154,8 +159,8 @@ global.px.teleportTo = function (entity, sourceBlock, sourceDim, destBlock, dest
 
     //delay sound so it play right for players that are the teleported entity
     entity.server.scheduleInTicks(5, () => {
-        sourceDim.playSound(null, sourceBlock.x + blockCenteringOffset, sourceBlock.y + blockYOffset, sourceBlock.z + blockCenteringOffset, 'minecraft:entity.enderman.teleport', 'neutral', 1.0, 1.0)
-        destDim.playSound(null, destBlock.x + blockCenteringOffset, destBlock.y + blockYOffset, destBlock.z + blockCenteringOffset, 'minecraft:entity.enderman.teleport', 'neutral', 1.0, 1.0)
+        sourceDim.playSound(null, sourceBlock.x + blockCenteringOffset, sourceBlock.y + blockYOffset, sourceBlock.z + blockCenteringOffset, 'minecraft:entity.enderman.teleport', 'neutral', 1.0, 1.0);
+        destDim.playSound(null, destBlock.x + blockCenteringOffset, destBlock.y + blockYOffset, destBlock.z + blockCenteringOffset, 'minecraft:entity.enderman.teleport', 'neutral', 1.0, 1.0);
     });
 
 }
@@ -169,7 +174,7 @@ StartupEvents.registry('palladium:abilities', (event) => {
         .addProperty('swap', 'boolean', false, 'Swap with targetted entity')
 
         .firstTick((entity, entry, holder, enabled) => {
-            if (!enabled) return; // Ability is not enabled, return early.
+            if (!enabled || entity.level.isClientSide()) return; // Ability is not enabled, return early.
             let range = entry.getPropertyByName('range');
             let swap = entry.getPropertyByName('swap');
 
@@ -280,11 +285,12 @@ StartupEvents.registry('palladium:abilities', (event) => {
         .addProperty('value', 'float', 0.0, 'paramater')
 
         .firstTick((entity, entry, holder, enabled) => {
-            if (!enabled) return; // Ability is not enabled, return early.
+            if (!enabled || entity.level.isClientSide()) return; // Ability is not enabled, return early.
 
             let level = entity.level;
             let sourceDim = level.dimension;
             let server = entity.server;
+
 
             if (sourceDim.toString() !== 'paradoxpower:the_inbetween') {
 
