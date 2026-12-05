@@ -1,7 +1,7 @@
 {
     "pack": {
-        "id": "paradoxpower",
         "pack_format": 15,
+        "id": "paradoxpower",
         "description": "Palladium Powers by Paradox42",
         "version": "1.0.0"
     },
