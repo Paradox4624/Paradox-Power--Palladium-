@@ -5,18 +5,871 @@
     "icon": "minecraft:ender_pearl",
     "gui_display_type": "tree",
     "abilities": {
-        "teleport": {
-            "type": "paradoxpower:teleport_ray",
+        "GUI_Teleporter": {
+            "type": "palladium:dummy",
             "icon": "minecraft:ender_pearl",
-            "title": "Teleport",
+            "title": "Teleporter          ",
             "bar_color": "white",
             "hidden": false,
-            "hidden_in_bar": false,
-            "list_index": 0,
+            "hidden_in_bar": true,
+            "list_index": -1,
             "gui_position": [
                 0,
                 0
             ],
+            "gui_frame_type": "task",
+            "description": "You have gained the power of teleportation.\n\nYou can teleport to where you are looking.",
+            "conditions": {
+                "enabling": [],
+                "unlocking": []
+            }
+        },
+        "GUI_Portal_Unlock": {
+            "type": "palladium:dummy",
+            "icon": "minecraft:echo_shard",
+            "title": "Portals             ",
+            "bar_color": "white",
+            "hidden": false,
+            "hidden_in_bar": true,
+            "list_index": -1,
+            "gui_position": [
+                1.08,
+                0
+            ],
+            "gui_frame_type": "task",
+            "description": "Expanding the wormholes you use to teleport, you have managed to open stable portals between where you are and your saved destination.\n\nHolding shift will allow you to set a targetted location as your destination.",
+            "conditions": {
+                "enabling": [],
+                "unlocking": [
+                    {
+                        "type": "palladium:ability_unlocked",
+                        "power": "null",
+                        "ability": "GUI_Teleporter"
+                    },
+                    {
+                        "type": "palladium:experience_level_buyable",
+                        "xp_level": 1,
+                        "flat_levels": true
+                    }
+                ]
+            }
+        },
+        "GUI_Portal_Command_Info": {
+            "type": "palladium:dummy",
+            "icon": "minecraft:knowledge_book",
+            "title": "/px_portal          ",
+            "bar_color": "white",
+            "hidden": false,
+            "hidden_in_bar": true,
+            "list_index": -1,
+            "gui_position": [
+                0.75,
+                -0.75
+            ],
+            "gui_frame_type": "task",
+            "description": "You can use the chat command /px_portal to set a destination for your portals.\n\nYou can only set your destination to dimensions you have visited.",
+            "conditions": {
+                "enabling": [],
+                "unlocking": [
+                    {
+                        "type": "palladium:ability_unlocked",
+                        "power": "null",
+                        "ability": "GUI_Portal_Unlock"
+                    }
+                ]
+            }
+        },
+        "GUI_Inbetween_Unlock": {
+            "type": "palladium:dummy",
+            "icon": "minecraft:calcite",
+            "title": "The Inbetween       ",
+            "bar_color": "white",
+            "hidden": false,
+            "hidden_in_bar": true,
+            "list_index": -1,
+            "gui_position": [
+                2.5,
+                0
+            ],
+            "gui_frame_type": "task",
+            "description": "You have managed to slip between the walls of your wormholes and into The Inbetween, the realm through which all portals travel.",
+            "conditions": {
+                "enabling": [],
+                "unlocking": [
+                    {
+                        "type": "palladium:ability_unlocked",
+                        "power": "null",
+                        "ability": "GUI_Portal_Unlock"
+                    },
+                    {
+                        "type": "palladium:experience_level_buyable",
+                        "xp_level": 1,
+                        "flat_levels": true
+                    }
+                ]
+            }
+        },
+        "GUI_Inbetween_Pinch_Info": {
+            "type": "palladium:dummy",
+            "icon": "minecraft:white_stained_glass",
+            "title": "Pinch the Fabric    ",
+            "bar_color": "white",
+            "hidden": false,
+            "hidden_in_bar": true,
+            "list_index": -1,
+            "gui_position": [
+                2.83,
+                -0.75
+            ],
+            "gui_frame_type": "task",
+            "description": "When in The Inbetween, you can pinch the fabric of The Inbetween solidifying it into a small platform below you.\n\nThis will give you a place to stand or an anchor to build from.",
+            "conditions": {
+                "enabling": [],
+                "unlocking": [
+                    {
+                        "type": "palladium:ability_unlocked",
+                        "power": "null",
+                        "ability": "GUI_Inbetween_Unlock"
+                    }
+                ]
+            }
+        },
+        "GUI_Inbetween_Travel_Info": {
+            "type": "palladium:dummy",
+            "icon": "minecraft:knowledge_book",
+            "title": "Travel              ",
+            "bar_color": "white",
+            "hidden": false,
+            "hidden_in_bar": true,
+            "list_index": -1,
+            "gui_position": [
+                2.83,
+                -1.5
+            ],
+            "gui_frame_type": "task",
+            "description": "When in The Inbetween, holding shift will swap between using Pinch The Fabric and leaving The Inbetween.\n\nWARNING: When leaving you will return to the dimension you came from, but at the exact coordinates matching your currente coordinates in The Inbetween, even if that is inside something solid or dangerous.",
+            "conditions": {
+                "enabling": [],
+                "unlocking": [
+                    {
+                        "type": "palladium:ability_unlocked",
+                        "power": "null",
+                        "ability": "GUI_Inbetween_Pinch_Info"
+                    }
+                ]
+            }
+        },
+        "GUI_Ultimate_Unlock": {
+            "type": "palladium:dummy",
+            "icon": "minecraft:end_crystal",
+            "title": "Ultimate            ",
+            "bar_color": "white",
+            "hidden": false,
+            "hidden_in_bar": true,
+            "list_index": -1,
+            "gui_position": [
+                3.5,
+                0
+            ],
+            "gui_frame_type": "task",
+            "description": "The last resort for when you are overwelmed.\n\nDamages hostiles in a large area and teleports them around randomly.\n\nWhen finished, the hostiles are teleported far away.",
+            "conditions": {
+                "enabling": [],
+                "unlocking": [
+                    {
+                        "type": "palladium:ability_unlocked",
+                        "power": "null",
+                        "ability": "GUI_Inbetween_Unlock"
+                    },
+                    {
+                        "type": "palladium:ability_unlocked",
+                        "power": "null",
+                        "ability": "GUI_Ultimate_Bridging"
+                    },
+                    {
+                        "type": "palladium:experience_level_buyable",
+                        "xp_level": 1,
+                        "flat_levels": true
+                    }
+                ]
+            }
+        },
+        "GUI_Swap_Unlock": {
+            "type": "palladium:dummy",
+            "icon": "minecraft:comparator",
+            "title": "Swap When Teleporting",
+            "bar_color": "white",
+            "hidden": false,
+            "hidden_in_bar": true,
+            "list_index": -1,
+            "gui_position": [
+                0,
+                0.75
+            ],
+            "gui_frame_type": "task",
+            "description": "You have learned to pull your target back through your wormhole as you teleport, swapping places with them.",
+            "conditions": {
+                "enabling": [],
+                "unlocking": [
+                    {
+                        "type": "palladium:ability_unlocked",
+                        "power": "null",
+                        "ability": "GUI_Teleporter"
+                    },
+                    {
+                        "type": "palladium:experience_level_buyable",
+                        "xp_level": 1,
+                        "flat_levels": true
+                    }
+                ]
+            }
+        },
+        "GUI_Swap_On": {
+            "type": "palladium:command",
+            "icon": "minecraft:emerald",
+            "title": "Swap On             ",
+            "bar_color": "white",
+            "hidden": false,
+            "hidden_in_bar": true,
+            "list_index": -1,
+            "gui_position": [
+                -0.25,
+                1.5
+            ],
+            "gui_frame_type": "task",
+            "description": "'Purchase' to turn Entity Swapping On",
+            "first_tick_commands": [
+                "ability lock @s paradoxpower:teleporter GUI_Swap_Off"
+            ],
+            "last_tick_commands": [],
+            "commands": [],
+            "conditions": {
+                "enabling": [],
+                "unlocking": [
+                    {
+                        "type": "palladium:ability_unlocked",
+                        "power": "null",
+                        "ability": "GUI_Swap_Unlock"
+                    },
+                    {
+                        "type": "palladium:experience_level_buyable",
+                        "xp_level": 0,
+                        "flat_levels": true
+                    }
+                ]
+            }
+        },
+        "GUI_Swap_Off": {
+            "type": "palladium:command",
+            "icon": "minecraft:barrier",
+            "title": "Swap Off            ",
+            "bar_color": "white",
+            "hidden": false,
+            "hidden_in_bar": true,
+            "list_index": -1,
+            "gui_position": [
+                0.25,
+                1.5
+            ],
+            "gui_frame_type": "task",
+            "description": "'Purchase' to turn Entity Swapping Off",
+            "first_tick_commands": [
+                "ability lock @s paradoxpower:teleporter GUI_Swap_On"
+            ],
+            "last_tick_commands": [],
+            "commands": [],
+            "conditions": {
+                "enabling": [],
+                "unlocking": [
+                    {
+                        "type": "palladium:ability_unlocked",
+                        "power": "null",
+                        "ability": "GUI_Swap_Unlock"
+                    },
+                    {
+                        "type": "palladium:experience_level_buyable",
+                        "xp_level": 0,
+                        "flat_levels": true
+                    }
+                ]
+            }
+        },
+        "GUI_Speed_Unlock": {
+            "type": "palladium:dummy",
+            "icon": "minecraft:rabbit_foot",
+            "title": "Speed boost         ",
+            "bar_color": "white",
+            "hidden": false,
+            "hidden_in_bar": true,
+            "list_index": -1,
+            "gui_position": [
+                0,
+                -0.75
+            ],
+            "gui_frame_type": "task",
+            "description": "You have learned to use micro teleports to boost your speed.",
+            "conditions": {
+                "enabling": [],
+                "unlocking": [
+                    {
+                        "type": "palladium:ability_unlocked",
+                        "power": "null",
+                        "ability": "GUI_Teleporter"
+                    },
+                    {
+                        "type": "palladium:experience_level_buyable",
+                        "xp_level": 1,
+                        "flat_levels": true
+                    }
+                ]
+            }
+        },
+        "GUI_Senses_Unlock": {
+            "type": "palladium:dummy",
+            "icon": "minecraft:ender_eye",
+            "title": "Spacial Senses      ",
+            "bar_color": "white",
+            "hidden": false,
+            "hidden_in_bar": true,
+            "list_index": -1,
+            "gui_position": [
+                -0.75,
+                0
+            ],
+            "gui_frame_type": "task",
+            "description": "You have learned to sense the spacial distortions created by entities and even the very substance of the world.\n\nThis allowing you to see in the dark and sense nearby entities.",
+            "conditions": {
+                "enabling": [],
+                "unlocking": [
+                    {
+                        "type": "palladium:ability_unlocked",
+                        "power": "null",
+                        "ability": "GUI_Teleporter"
+                    },
+                    {
+                        "type": "palladium:experience_level_buyable",
+                        "xp_level": 1,
+                        "flat_levels": true
+                    }
+                ]
+            }
+        },
+        "GUI_Senses_Nightvision": {
+            "type": "palladium:dummy",
+            "icon": "minecraft:textures/mob_effect/night_vision.png",
+            "title": "Nightvision         ",
+            "bar_color": "white",
+            "hidden": false,
+            "hidden_in_bar": true,
+            "list_index": -1,
+            "gui_position": [
+                -0.75,
+                0.75
+            ],
+            "gui_frame_type": "task",
+            "description": "null",
+            "conditions": {
+                "enabling": [],
+                "unlocking": [
+                    {
+                        "type": "palladium:ability_unlocked",
+                        "power": "null",
+                        "ability": "GUI_Senses_Unlock"
+                    }
+                ]
+            }
+        },
+        "GUI_Senses_Nightvision_On": {
+            "type": "palladium:command",
+            "icon": "minecraft:emerald",
+            "title": "Nightvision On      ",
+            "bar_color": "white",
+            "hidden": false,
+            "hidden_in_bar": true,
+            "list_index": -1,
+            "gui_position": [
+                -1.5,
+                0.5
+            ],
+            "gui_frame_type": "task",
+            "description": "'Purchase' to turn Nightvision On",
+            "first_tick_commands": [
+                "ability lock @s paradoxpower:teleporter GUI_Senses_Nightvision_Off"
+            ],
+            "last_tick_commands": [],
+            "commands": [],
+            "conditions": {
+                "enabling": [],
+                "unlocking": [
+                    {
+                        "type": "palladium:ability_unlocked",
+                        "power": "null",
+                        "ability": "GUI_Senses_Nightvision"
+                    },
+                    {
+                        "type": "palladium:experience_level_buyable",
+                        "xp_level": 0,
+                        "flat_levels": true
+                    }
+                ]
+            }
+        },
+        "GUI_Senses_Nightvision_Off": {
+            "type": "palladium:command",
+            "icon": "minecraft:barrier",
+            "title": "Nightvision Off     ",
+            "bar_color": "white",
+            "hidden": false,
+            "hidden_in_bar": true,
+            "list_index": -1,
+            "gui_position": [
+                -1.5,
+                1
+            ],
+            "gui_frame_type": "task",
+            "description": "'Purchase' to turn Nightvision Off",
+            "first_tick_commands": [
+                "ability lock @s paradoxpower:teleporter GUI_Senses_Nightvision_On"
+            ],
+            "last_tick_commands": [],
+            "commands": [],
+            "conditions": {
+                "enabling": [],
+                "unlocking": [
+                    {
+                        "type": "palladium:ability_unlocked",
+                        "power": "null",
+                        "ability": "GUI_Senses_Nightvision"
+                    },
+                    {
+                        "type": "palladium:experience_level_buyable",
+                        "xp_level": 0,
+                        "flat_levels": true
+                    }
+                ]
+            }
+        },
+        "GUI_Senses_Entity_Detection": {
+            "type": "palladium:dummy",
+            "icon": "minecraft:textures/mob_effect/glowing.png",
+            "title": "Entity Detection    ",
+            "bar_color": "white",
+            "hidden": false,
+            "hidden_in_bar": true,
+            "list_index": -1,
+            "gui_position": [
+                -0.75,
+                -0.75
+            ],
+            "gui_frame_type": "task",
+            "description": "null",
+            "conditions": {
+                "enabling": [],
+                "unlocking": [
+                    {
+                        "type": "palladium:ability_unlocked",
+                        "power": "null",
+                        "ability": "GUI_Senses_Unlock"
+                    }
+                ]
+            }
+        },
+        "GUI_Senses_Entity_Detection_On": {
+            "type": "palladium:command",
+            "icon": "minecraft:emerald",
+            "title": "Entity Detection On ",
+            "bar_color": "white",
+            "hidden": false,
+            "hidden_in_bar": true,
+            "list_index": -1,
+            "gui_position": [
+                -1.5,
+                -1
+            ],
+            "gui_frame_type": "task",
+            "description": "'Purchase' to turn Entity Detection On",
+            "first_tick_commands": [
+                "ability lock @s paradoxpower:teleporter GUI_Senses_Entity_Detection_Off"
+            ],
+            "last_tick_commands": [],
+            "commands": [],
+            "conditions": {
+                "enabling": [],
+                "unlocking": [
+                    {
+                        "type": "palladium:ability_unlocked",
+                        "power": "null",
+                        "ability": "GUI_Senses_Entity_Detection"
+                    },
+                    {
+                        "type": "palladium:experience_level_buyable",
+                        "xp_level": 0,
+                        "flat_levels": true
+                    }
+                ]
+            }
+        },
+        "GUI_Senses_Entity_Detection_Off": {
+            "type": "palladium:command",
+            "icon": "minecraft:barrier",
+            "title": "Entity Detection Off",
+            "bar_color": "white",
+            "hidden": false,
+            "hidden_in_bar": true,
+            "list_index": -1,
+            "gui_position": [
+                -1.5,
+                -0.5
+            ],
+            "gui_frame_type": "task",
+            "description": "'Purchase' to turn Entity Detection Off",
+            "first_tick_commands": [
+                "ability lock @s paradoxpower:teleporter GUI_Senses_Entity_Detection_On"
+            ],
+            "last_tick_commands": [],
+            "commands": [],
+            "conditions": {
+                "enabling": [],
+                "unlocking": [
+                    {
+                        "type": "palladium:ability_unlocked",
+                        "power": "null",
+                        "ability": "GUI_Senses_Entity_Detection"
+                    },
+                    {
+                        "type": "palladium:experience_level_buyable",
+                        "xp_level": 0,
+                        "flat_levels": true
+                    }
+                ]
+            }
+        },
+        "GUI_Damage_AoE_Unlock": {
+            "type": "palladium:dummy",
+            "icon": "minecraft:tnt",
+            "title": "AoE Damage          ",
+            "bar_color": "white",
+            "hidden": false,
+            "hidden_in_bar": true,
+            "list_index": -1,
+            "gui_position": [
+                1.42,
+                -0.75
+            ],
+            "gui_frame_type": "task",
+            "description": "You have learned to open micro portals around you, damaging nearby hostile entities.",
+            "conditions": {
+                "enabling": [],
+                "unlocking": [
+                    {
+                        "type": "palladium:ability_unlocked",
+                        "power": "null",
+                        "ability": "GUI_Portal_Unlock"
+                    },
+                    {
+                        "type": "palladium:experience_level_buyable",
+                        "xp_level": 1,
+                        "flat_levels": true
+                    }
+                ]
+            }
+        },
+        "GUI_Damage_Ranged_Unlock": {
+            "type": "palladium:dummy",
+            "icon": "minecraft:arrow",
+            "title": "Ranged Damage       ",
+            "bar_color": "white",
+            "hidden": false,
+            "hidden_in_bar": true,
+            "list_index": -1,
+            "gui_position": [
+                1.42,
+                -1.5
+            ],
+            "gui_frame_type": "task",
+            "description": "You have learned to open micro portals at range from yourself, damaging hostile entities near your targetted location.",
+            "conditions": {
+                "enabling": [],
+                "unlocking": [
+                    {
+                        "type": "palladium:ability_unlocked",
+                        "power": "null",
+                        "ability": "GUI_Damage_AoE_Unlock"
+                    },
+                    {
+                        "type": "palladium:experience_level_buyable",
+                        "xp_level": 1,
+                        "flat_levels": true
+                    }
+                ]
+            }
+        },
+        "GUI_Ultimate_Bridging": {
+            "type": "palladium:dummy",
+            "icon": "minecraft:blaze_rod",
+            "title": "null",
+            "bar_color": "white",
+            "hidden": true,
+            "hidden_in_bar": true,
+            "list_index": -1,
+            "gui_position": "null",
+            "gui_frame_type": "task",
+            "description": "null",
+            "conditions": {
+                "enabling": [],
+                "unlocking": [
+                    {
+                        "type": "palladium:ability_unlocked",
+                        "power": "null",
+                        "ability": "GUI_Damage_Ranged_Unlock"
+                    }
+                ]
+            }
+        },
+        "GUI_Fall_Damage_Immunity_Unlock": {
+            "type": "palladium:dummy",
+            "icon": "minecraft:feather",
+            "title": "Fall Damage Immunity",
+            "bar_color": "white",
+            "hidden": false,
+            "hidden_in_bar": true,
+            "list_index": -1,
+            "gui_position": [
+                1.08,
+                0.75
+            ],
+            "gui_frame_type": "task",
+            "description": "You have learned to manafest the walls of your wormholes to protect yourself.\n\nYou are now immune to fall damage.",
+            "conditions": {
+                "enabling": [],
+                "unlocking": [
+                    {
+                        "type": "palladium:ability_unlocked",
+                        "power": "null",
+                        "ability": "GUI_Portal_Unlock"
+                    },
+                    {
+                        "type": "palladium:experience_level_buyable",
+                        "xp_level": 1,
+                        "flat_levels": true
+                    }
+                ]
+            }
+        },
+        "GUI_Armour_I_Unlock": {
+            "type": "palladium:dummy",
+            "icon": "minecraft:iron_chestplate",
+            "title": "Armour I            ",
+            "bar_color": "white",
+            "hidden": false,
+            "hidden_in_bar": true,
+            "list_index": -1,
+            "gui_position": [
+                1.08,
+                1.5
+            ],
+            "gui_frame_type": "task",
+            "description": "You have learned to further extend your defenses to protect your whole body.\n\nYou gain some amount of armour and toughness.",
+            "conditions": {
+                "enabling": [],
+                "unlocking": [
+                    {
+                        "type": "palladium:ability_unlocked",
+                        "power": "null",
+                        "ability": "GUI_Fall_Damage_Immunity_Unlock"
+                    },
+                    {
+                        "type": "palladium:experience_level_buyable",
+                        "xp_level": 1,
+                        "flat_levels": true
+                    }
+                ]
+            }
+        },
+        "GUI_Armour_II_Unlock": {
+            "type": "palladium:dummy",
+            "icon": "minecraft:diamond_chestplate",
+            "title": "Armour II           ",
+            "bar_color": "white",
+            "hidden": false,
+            "hidden_in_bar": true,
+            "list_index": -1,
+            "gui_position": [
+                1.08,
+                2.25
+            ],
+            "gui_frame_type": "task",
+            "description": "You have perfected your defenses.\n\nYou gain even more armour and toughness.",
+            "conditions": {
+                "enabling": [],
+                "unlocking": [
+                    {
+                        "type": "palladium:ability_unlocked",
+                        "power": "null",
+                        "ability": "GUI_Armour_I_Unlock"
+                    },
+                    {
+                        "type": "palladium:experience_level_buyable",
+                        "xp_level": 1,
+                        "flat_levels": true
+                    }
+                ]
+            }
+        },
+        "GUI_Suffocation_Immunity_Unlock": {
+            "type": "palladium:dummy",
+            "icon": "minecraft:textures/mob_effect/water_breathing.png",
+            "title": "Suffocation Immunity",
+            "bar_color": "white",
+            "hidden": false,
+            "hidden_in_bar": true,
+            "list_index": -1,
+            "gui_position": [
+                2.83,
+                0.75
+            ],
+            "gui_frame_type": "task",
+            "description": "You have learned to open a micro portal to The Inbetween, allowing you to breathe when underwater or even when inside blocks.",
+            "conditions": {
+                "enabling": [],
+                "unlocking": [
+                    {
+                        "type": "palladium:ability_unlocked",
+                        "power": "null",
+                        "ability": "GUI_Inbetween_Unlock"
+                    },
+                    {
+                        "type": "palladium:experience_level_buyable",
+                        "xp_level": 1,
+                        "flat_levels": true
+                    }
+                ]
+            }
+        },
+        "GUI_Inbetween_Flight_I": {
+            "type": "palladium:dummy",
+            "icon": "minecraft:elytra",
+            "title": "The Inbetween Flight I",
+            "bar_color": "white",
+            "hidden": false,
+            "hidden_in_bar": true,
+            "list_index": -1,
+            "gui_position": [
+                2.17,
+                0.75
+            ],
+            "gui_frame_type": "task",
+            "description": "Your fundimental connection to The Inbetween allows you to fly when there.",
+            "conditions": {
+                "enabling": [],
+                "unlocking": [
+                    {
+                        "type": "palladium:ability_unlocked",
+                        "power": "null",
+                        "ability": "GUI_Inbetween_Unlock"
+                    }
+                ]
+            }
+        },
+        "GUI_Inbetween_Flight_II_Unlock": {
+            "type": "palladium:dummy",
+            "icon": "minecraft:elytra",
+            "title": "The Inbetween Flight II",
+            "bar_color": "white",
+            "hidden": false,
+            "hidden_in_bar": true,
+            "list_index": -1,
+            "gui_position": [
+                2.17,
+                1.5
+            ],
+            "gui_frame_type": "task",
+            "description": "You have depened your connection to The Inbetween, allowing you to fly even faster.",
+            "conditions": {
+                "enabling": [],
+                "unlocking": [
+                    {
+                        "type": "palladium:ability_unlocked",
+                        "power": "null",
+                        "ability": "GUI_Inbetween_Flight_I"
+                    },
+                    {
+                        "type": "palladium:experience_level_buyable",
+                        "xp_level": 1,
+                        "flat_levels": true
+                    }
+                ]
+            }
+        },
+        "GUI_Inbetween_Health_Regen_Unlock": {
+            "type": "palladium:dummy",
+            "icon": "minecraft:textures/mob_effect/regeneration.png",
+            "title": "The Inbetween Health Regeneration",
+            "bar_color": "white",
+            "hidden": false,
+            "hidden_in_bar": true,
+            "list_index": -1,
+            "gui_position": [
+                2.17,
+                -0.75
+            ],
+            "gui_frame_type": "task",
+            "description": "You have depened your connection to The Inbetween, causing you to regenerate health when there.",
+            "conditions": {
+                "enabling": [],
+                "unlocking": [
+                    {
+                        "type": "palladium:ability_unlocked",
+                        "power": "null",
+                        "ability": "GUI_Inbetween_Unlock"
+                    },
+                    {
+                        "type": "palladium:experience_level_buyable",
+                        "xp_level": 1,
+                        "flat_levels": true
+                    }
+                ]
+            }
+        },
+        "GUI_Inbetween_Hunger_Regen_Unlock": {
+            "type": "palladium:dummy",
+            "icon": "minecraft:textures/mob_effect/hunger.png",
+            "title": "The Inbetween Hunger Regeneration",
+            "bar_color": "white",
+            "hidden": false,
+            "hidden_in_bar": true,
+            "list_index": -1,
+            "gui_position": [
+                2.17,
+                -1.5
+            ],
+            "gui_frame_type": "task",
+            "description": "You have depened your connection to The Inbetween, causing you to draw sustinance to regenerate your hunger when there.",
+            "conditions": {
+                "enabling": [],
+                "unlocking": [
+                    {
+                        "type": "palladium:ability_unlocked",
+                        "power": "null",
+                        "ability": "GUI_Inbetween_Health_Regen_Unlock"
+                    },
+                    {
+                        "type": "palladium:experience_level_buyable",
+                        "xp_level": 1,
+                        "flat_levels": true
+                    }
+                ]
+            }
+        },
+        "Bar_Teleport_Swap_On": {
+            "type": "paradoxpower:teleport_ray",
+            "icon": "minecraft:ender_pearl",
+            "title": "Teleport",
+            "bar_color": "white",
+            "hidden": true,
+            "hidden_in_bar": false,
+            "list_index": 0,
+            "gui_position": "null",
             "gui_frame_type": "task",
             "description": "Teleport to where you are looking.",
             "range": 500,
@@ -30,30 +883,176 @@
                         "needs_empty_hand": false
                     }
                 ],
-                "unlocking": []
+                "unlocking": [
+                    {
+                        "type": "palladium:ability_unlocked",
+                        "power": "null",
+                        "ability": "GUI_Teleporter"
+                    },
+                    {
+                        "type": "palladium:ability_unlocked",
+                        "power": "null",
+                        "ability": "GUI_Swap_On"
+                    }
+                ]
             }
         },
-        "Portal": {
-            "type": "paradoxpower:open_portal",
+        "Bar_Teleport_Swap_Off": {
+            "type": "paradoxpower:teleport_ray",
             "icon": "minecraft:ender_pearl",
-            "title": "Open Portal",
+            "title": "Teleport",
             "bar_color": "white",
-            "hidden": false,
+            "hidden": true,
             "hidden_in_bar": false,
-            "list_index": 2,
-            "gui_position": [
-                0,
-                1
-            ],
+            "list_index": 0,
+            "gui_position": "null",
             "gui_frame_type": "task",
-            "description": "Open a portal to a target location.",
-            "particle_red": 0.5,
-            "particle_green": 0.2,
-            "particle_blue": 0.6,
-            "particle_scale": 0.6,
-            "sound": "minecraft:entity.enderman.teleport",
-            "sound_volume": 1,
-            "sound_pitch": 1,
+            "description": "Teleport to where you are looking.",
+            "range": 500,
+            "swap": false,
+            "conditions": {
+                "enabling": [
+                    {
+                        "type": "palladium:action",
+                        "cooldown": 5,
+                        "key_type": "key_bind",
+                        "needs_empty_hand": false
+                    }
+                ],
+                "unlocking": [
+                    {
+                        "type": "palladium:ability_unlocked",
+                        "power": "null",
+                        "ability": "GUI_Teleporter"
+                    },
+                    {
+                        "type": "palladium:not",
+                        "conditions": [
+                            {
+                                "type": "palladium:ability_unlocked",
+                                "power": "null",
+                                "ability": "GUI_Swap_On"
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        "Bar_Damage_Wheel": {
+            "type": "palladium:ability_wheel",
+            "icon": "minecraft:tnt",
+            "title": "Select Damage Ability",
+            "bar_color": "white",
+            "hidden": true,
+            "hidden_in_bar": false,
+            "list_index": 1,
+            "gui_position": "null",
+            "gui_frame_type": "task",
+            "description": "Select Damage Ability",
+            "abilities": [
+                "Bar_Damage_Wheel_AoE",
+                "Bar_Damage_Wheel_AoE_Ranged"
+            ],
+            "texture": "null",
+            "disable_mouse_scrolling": false,
+            "disable_center_icon": false,
+            "hide_locked": false,
+            "conditions": {
+                "enabling": [
+                    {
+                        "type": "palladium:held",
+                        "cooldown": 0,
+                        "key_type": "key_bind",
+                        "needs_empty_hand": false
+                    }
+                ],
+                "unlocking": [
+                    {
+                        "type": "palladium:crouching"
+                    },
+                    {
+                        "type": "palladium:ability_unlocked",
+                        "power": "null",
+                        "ability": "GUI_Damage_AoE_Unlock"
+                    }
+                ]
+            }
+        },
+        "Bar_Damage_Wheel_AoE": {
+            "type": "palladium:command",
+            "icon": "minecraft:tnt",
+            "title": "AoE Damage",
+            "bar_color": "white",
+            "hidden": true,
+            "hidden_in_bar": true,
+            "list_index": -1,
+            "gui_position": "null",
+            "gui_frame_type": "task",
+            "description": "null",
+            "first_tick_commands": [
+                "scoreboard players set @s paradoxpower.teleporter.damagewheel 0"
+            ],
+            "last_tick_commands": [],
+            "commands": [],
+            "conditions": {
+                "enabling": [
+                    {
+                        "type": "palladium:ability_wheel",
+                        "cooldown": 0
+                    }
+                ],
+                "unlocking": [
+                    {
+                        "type": "palladium:ability_unlocked",
+                        "power": "null",
+                        "ability": "GUI_Damage_AoE_Unlock"
+                    }
+                ]
+            }
+        },
+        "Bar_Damage_Wheel_AoE_Ranged": {
+            "type": "palladium:command",
+            "icon": "minecraft:arrow",
+            "title": "Ranged AoE Damage",
+            "bar_color": "white",
+            "hidden": true,
+            "hidden_in_bar": true,
+            "list_index": -1,
+            "gui_position": "null",
+            "gui_frame_type": "task",
+            "description": "null",
+            "first_tick_commands": [
+                "scoreboard players set @s paradoxpower.teleporter.damagewheel 1"
+            ],
+            "last_tick_commands": [],
+            "commands": [],
+            "conditions": {
+                "enabling": [
+                    {
+                        "type": "palladium:ability_wheel",
+                        "cooldown": 0
+                    }
+                ],
+                "unlocking": [
+                    {
+                        "type": "palladium:ability_unlocked",
+                        "power": "null",
+                        "ability": "GUI_Damage_Ranged_Unlock"
+                    }
+                ]
+            }
+        },
+        "Bar_Damage_AoE": {
+            "type": "palladium:dummy",
+            "icon": "minecraft:tnt",
+            "title": "AoE Damage",
+            "bar_color": "white",
+            "hidden": true,
+            "hidden_in_bar": false,
+            "list_index": 1,
+            "gui_position": "null",
+            "gui_frame_type": "task",
+            "description": "null",
             "conditions": {
                 "enabling": [
                     {
@@ -64,21 +1063,151 @@
                         "allow_scrolling_when_crouching": true
                     }
                 ],
-                "unlocking": []
+                "unlocking": [
+                    {
+                        "type": "palladium:ability_unlocked",
+                        "power": "null",
+                        "ability": "GUI_Damage_AoE_Unlock"
+                    },
+                    {
+                        "type": "palladium:objective_score",
+                        "objective": "paradoxpower.teleporter.damagewheel",
+                        "min_score": 0,
+                        "max_score": 0
+                    },
+                    {
+                        "type": "palladium:not",
+                        "conditions": [
+                            {
+                                "type": "palladium:crouching"
+                            }
+                        ]
+                    }
+                ]
             }
         },
-        "Inbetween": {
+        "Bar_Damage_AoE_Ranged": {
+            "type": "palladium:dummy",
+            "icon": "minecraft:arrow",
+            "title": "Ranged AoE Damage",
+            "bar_color": "white",
+            "hidden": true,
+            "hidden_in_bar": false,
+            "list_index": 1,
+            "gui_position": "null",
+            "gui_frame_type": "task",
+            "description": "null",
+            "conditions": {
+                "enabling": [
+                    {
+                        "type": "palladium:held",
+                        "cooldown": 0,
+                        "key_type": "key_bind",
+                        "needs_empty_hand": false
+                    }
+                ],
+                "unlocking": [
+                    {
+                        "type": "palladium:ability_unlocked",
+                        "power": "null",
+                        "ability": "GUI_Damage_Ranged_Unlock"
+                    },
+                    {
+                        "type": "palladium:objective_score",
+                        "objective": "paradoxpower.teleporter.damagewheel",
+                        "min_score": 1,
+                        "max_score": 1
+                    },
+                    {
+                        "type": "palladium:not",
+                        "conditions": [
+                            {
+                                "type": "palladium:crouching"
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        "Bar_Portal": {
+            "type": "paradoxpower:open_portal",
+            "icon": "minecraft:echo_shard",
+            "title": "Open Portal",
+            "bar_color": "white",
+            "hidden": true,
+            "hidden_in_bar": false,
+            "list_index": 2,
+            "gui_position": "null",
+            "gui_frame_type": "task",
+            "description": "Open a portal to a target location.",
+            "conditions": {
+                "enabling": [
+                    {
+                        "type": "palladium:toggle",
+                        "cooldown": 0,
+                        "key_type": "key_bind",
+                        "needs_empty_hand": false,
+                        "allow_scrolling_when_crouching": true
+                    }
+                ],
+                "unlocking": [
+                    {
+                        "type": "palladium:ability_unlocked",
+                        "power": "null",
+                        "ability": "GUI_Portal_Unlock"
+                    },
+                    {
+                        "type": "palladium:not",
+                        "conditions": [
+                            {
+                                "type": "palladium:crouching"
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        "Bar_Portal_Target": {
+            "type": "palladium:dummy",
+            "icon": "minecraft:echo_shard",
+            "title": "Save Portal Location",
+            "bar_color": "white",
+            "hidden": true,
+            "hidden_in_bar": false,
+            "list_index": 2,
+            "gui_position": "null",
+            "gui_frame_type": "task",
+            "description": "Save Portal Location",
+            "conditions": {
+                "enabling": [
+                    {
+                        "type": "palladium:action",
+                        "cooldown": 10,
+                        "key_type": "key_bind",
+                        "needs_empty_hand": false
+                    }
+                ],
+                "unlocking": [
+                    {
+                        "type": "palladium:ability_unlocked",
+                        "power": "null",
+                        "ability": "GUI_Portal_Unlock"
+                    },
+                    {
+                        "type": "palladium:crouching"
+                    }
+                ]
+            }
+        },
+        "Bar_Inbetween_Travel": {
             "type": "paradoxpower:teleport_inbetween",
-            "icon": "minecraft:ender_pearl",
+            "icon": "minecraft:calcite",
             "title": "The Inbetween",
             "bar_color": "white",
-            "hidden": false,
+            "hidden": true,
             "hidden_in_bar": false,
             "list_index": 3,
-            "gui_position": [
-                0,
-                2
-            ],
+            "gui_position": "null",
             "gui_frame_type": "task",
             "description": "Teleport to/from The Inbetween.",
             "conditions": {
@@ -91,6 +1220,11 @@
                     }
                 ],
                 "unlocking": [
+                    {
+                        "type": "palladium:ability_unlocked",
+                        "power": "null",
+                        "ability": "GUI_Inbetween_Unlock"
+                    },
                     {
                         "type": "palladium:or",
                         "conditions": [
@@ -120,18 +1254,15 @@
                 ]
             }
         },
-        "Inbetween_Pinch_Fabric": {
+        "Bar_Inbetween_Pinch_Fabric": {
             "type": "paradoxpower:pinch_fabric",
             "icon": "minecraft:white_stained_glass",
             "title": "Pinch Fabric",
             "bar_color": "white",
-            "hidden": false,
+            "hidden": true,
             "hidden_in_bar": false,
             "list_index": 3,
-            "gui_position": [
-                1,
-                3
-            ],
+            "gui_position": "null",
             "gui_frame_type": "task",
             "description": "Pinch the fabric of The Inbetween.",
             "conditions": {
@@ -144,6 +1275,11 @@
                     }
                 ],
                 "unlocking": [
+                    {
+                        "type": "palladium:ability_unlocked",
+                        "power": "null",
+                        "ability": "GUI_Inbetween_Unlock"
+                    },
                     {
                         "type": "palladium:dimension",
                         "dimension": "paradoxpower:the_inbetween"
@@ -159,24 +1295,225 @@
                 ]
             }
         },
-        "Inbetween_Flight_Speed": {
+        "Bar_Ultimate": {
+            "type": "palladium:dummy",
+            "icon": "minecraft:end_crystal",
+            "title": "Ultimate",
+            "bar_color": "white",
+            "hidden": true,
+            "hidden_in_bar": false,
+            "list_index": 4,
+            "gui_position": "null",
+            "gui_frame_type": "task",
+            "description": "null",
+            "conditions": {
+                "enabling": [
+                    {
+                        "type": "palladium:held",
+                        "cooldown": 0,
+                        "key_type": "key_bind",
+                        "needs_empty_hand": false
+                    }
+                ],
+                "unlocking": [
+                    {
+                        "type": "palladium:ability_unlocked",
+                        "power": "null",
+                        "ability": "GUI_Ultimate_Unlock"
+                    }
+                ]
+            }
+        },
+        "Passive_Speed": {
             "type": "palladium:attribute_modifier",
-            "attribute": "palladium:flight_speed",
-            "icon": "minecraft:iron_chestplate",
+            "icon": "minecraft:rabbit_foot",
             "title": "null",
-            "bar_color": "light_gray",
-            "hidden": false,
+            "bar_color": "white",
+            "hidden": true,
             "hidden_in_bar": true,
             "list_index": -1,
-            "gui_position": [
-                2,
-                2
+            "gui_position": "null",
+            "gui_frame_type": "task",
+            "description": "null",
+            "attribute": "minecraft:generic.movement_speed",
+            "amount": 0.05,
+            "operation": 0,
+            "uuid": "aafe26ee-08c2-4f34-bd2c-09496393f999",
+            "conditions": {
+                "enabling": [],
+                "unlocking": [
+                    {
+                        "type": "palladium:ability_unlocked",
+                        "power": "null",
+                        "ability": "GUI_Speed_Unlock"
+                    }
+                ]
+            }
+        },
+        "Passive_Fall_Immunity": {
+            "type": "palladium:damage_immunity",
+            "icon": "minecraft:feather",
+            "title": "null",
+            "bar_color": "white",
+            "hidden": true,
+            "hidden_in_bar": true,
+            "list_index": -1,
+            "gui_position": "null",
+            "gui_frame_type": "task",
+            "description": "null",
+            "damage_sources": [
+                "minecraft:is_fall"
             ],
+            "conditions": {
+                "enabling": [],
+                "unlocking": [
+                    {
+                        "type": "palladium:ability_unlocked",
+                        "power": "null",
+                        "ability": "GUI_Fall_Damage_Immunity_Unlock"
+                    }
+                ]
+            }
+        },
+        "Passive_Armour_I_Armour": {
+            "type": "palladium:attribute_modifier",
+            "icon": "minecraft:iron_chestplate",
+            "title": "null",
+            "bar_color": "white",
+            "hidden": true,
+            "hidden_in_bar": true,
+            "list_index": -1,
+            "gui_position": "null",
+            "gui_frame_type": "task",
+            "description": "null",
+            "attribute": "minecraft:generic.armor",
+            "amount": 6,
+            "operation": 0,
+            "uuid": "aafe26ee-08c2-4f34-bd2c-09496393f999",
+            "conditions": {
+                "enabling": [],
+                "unlocking": [
+                    {
+                        "type": "palladium:ability_unlocked",
+                        "power": "null",
+                        "ability": "GUI_Armour_I_Unlock"
+                    },
+                    {
+                        "type": "palladium:not",
+                        "conditions": [
+                            {
+                                "type": "palladium:ability_unlocked",
+                                "power": "null",
+                                "ability": "GUI_Armour_II_Unlock"
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        "Passive_Armour_I_Toughness": {
+            "type": "palladium:attribute_modifier",
+            "icon": "minecraft:iron_chestplate",
+            "title": "null",
+            "bar_color": "white",
+            "hidden": true,
+            "hidden_in_bar": true,
+            "list_index": -1,
+            "gui_position": "null",
+            "gui_frame_type": "task",
+            "description": "null",
+            "attribute": "minecraft:generic.armor_toughness",
+            "amount": 4,
+            "operation": 0,
+            "uuid": "aafe26ee-08c2-4f34-bd2c-09496393f999",
+            "conditions": {
+                "enabling": [],
+                "unlocking": [
+                    {
+                        "type": "palladium:ability_unlocked",
+                        "power": "null",
+                        "ability": "GUI_Armour_I_Unlock"
+                    },
+                    {
+                        "type": "palladium:not",
+                        "conditions": [
+                            {
+                                "type": "palladium:ability_unlocked",
+                                "power": "null",
+                                "ability": "GUI_Armour_II_Unlock"
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        "Passive_Armour_II_Armour": {
+            "type": "palladium:attribute_modifier",
+            "icon": "minecraft:diamond_chestplate",
+            "title": "null",
+            "bar_color": "white",
+            "hidden": true,
+            "hidden_in_bar": true,
+            "list_index": -1,
+            "gui_position": "null",
+            "gui_frame_type": "task",
+            "description": "null",
+            "attribute": "minecraft:generic.armor",
+            "amount": 12,
+            "operation": 0,
+            "uuid": "aafe26ee-08c2-4f34-bd2c-09496393f999",
+            "conditions": {
+                "enabling": [],
+                "unlocking": [
+                    {
+                        "type": "palladium:ability_unlocked",
+                        "power": "null",
+                        "ability": "GUI_Armour_II_Unlock"
+                    }
+                ]
+            }
+        },
+        "Passive_Armour_II_Toughness": {
+            "type": "palladium:attribute_modifier",
+            "icon": "minecraft:diamond_chestplate",
+            "title": "null",
+            "bar_color": "white",
+            "hidden": true,
+            "hidden_in_bar": true,
+            "list_index": -1,
+            "gui_position": "null",
+            "gui_frame_type": "task",
+            "description": "null",
+            "attribute": "minecraft:generic.armor_toughness",
+            "amount": 8,
+            "operation": 0,
+            "uuid": "aafe26ee-08c2-4f34-bd2c-09496393f999",
+            "conditions": {
+                "enabling": [],
+                "unlocking": [
+                    {
+                        "type": "palladium:ability_unlocked",
+                        "power": "null",
+                        "ability": "GUI_Armour_II_Unlock"
+                    }
+                ]
+            }
+        },
+        "Passive_Inbetween_Flight_Speed_I": {
+            "type": "palladium:attribute_modifier",
+            "attribute": "palladium:flight_speed",
+            "icon": "minecraft:elytra",
+            "title": "null",
+            "bar_color": "white",
+            "hidden": true,
+            "hidden_in_bar": true,
+            "list_index": -1,
+            "gui_position": "null",
             "gui_frame_type": "task",
             "description": "null",
             "amount": 0.7,
             "operation": 0,
-            "uuid": "null",
+            "uuid": "aafe26ee-08c2-4f34-bd2c-09496393f999",
             "conditions": {
                 "enabling": [
                     {
@@ -184,55 +1521,40 @@
                         "dimension": "paradoxpower:the_inbetween"
                     }
                 ],
-                "unlocking": []
-            }
-        },
-        "Inbetween_Flight_Flexibility": {
-            "type": "palladium:attribute_modifier",
-            "attribute": "palladium:flight_flexibility",
-            "icon": "minecraft:iron_chestplate",
-            "title": "null",
-            "bar_color": "light_gray",
-            "hidden": false,
-            "hidden_in_bar": true,
-            "list_index": -1,
-            "gui_position": [
-                3,
-                2
-            ],
-            "gui_frame_type": "task",
-            "description": "null",
-            "amount": 1,
-            "operation": 0,
-            "uuid": "null",
-            "conditions": {
-                "enabling": [
+                "unlocking": [
                     {
-                        "type": "palladium:dimension",
-                        "dimension": "paradoxpower:the_inbetween"
+                        "type": "palladium:ability_unlocked",
+                        "power": "null",
+                        "ability": "GUI_Inbetween_Flight_I"
+                    },
+                    {
+                        "type": "palladium:not",
+                        "conditions": [
+                            {
+                                "type": "palladium:ability_unlocked",
+                                "power": "null",
+                                "ability": "GUI_Inbetween_Flight_II_Unlock"
+                            }
+                        ]
                     }
-                ],
-                "unlocking": []
+                ]
             }
         },
-        "Inbetween_Flight_Sprint_Speed": {
+        "Passive_Inbetween_Flight_Sprint_Speed_I": {
             "type": "palladium:attribute_modifier",
             "attribute": "palladium:flight_sprint_speed",
-            "icon": "minecraft:iron_chestplate",
+            "icon": "minecraft:elytra",
             "title": "null",
-            "bar_color": "light_gray",
-            "hidden": false,
+            "bar_color": "white",
+            "hidden": true,
             "hidden_in_bar": true,
             "list_index": -1,
-            "gui_position": [
-                4,
-                2
-            ],
+            "gui_position": "null",
             "gui_frame_type": "task",
             "description": "null",
             "amount": 1,
             "operation": 0,
-            "uuid": "null",
+            "uuid": "aafe26ee-08c2-4f34-bd2c-09496393f999",
             "conditions": {
                 "enabling": [
                     {
@@ -240,21 +1562,127 @@
                         "dimension": "paradoxpower:the_inbetween"
                     }
                 ],
-                "unlocking": []
+                "unlocking": [
+                    {
+                        "type": "palladium:ability_unlocked",
+                        "power": "null",
+                        "ability": "GUI_Inbetween_Flight_I"
+                    },
+                    {
+                        "type": "palladium:not",
+                        "conditions": [
+                            {
+                                "type": "palladium:ability_unlocked",
+                                "power": "null",
+                                "ability": "GUI_Inbetween_Flight_II_Unlock"
+                            }
+                        ]
+                    }
+                ]
             }
         },
-        "Inbetween_Fall_Immunity": {
-            "type": "palladium:damage_immunity",
-            "icon": "minecraft:potion",
+        "Passive_Inbetween_Flight_Speed_II": {
+            "type": "palladium:attribute_modifier",
+            "attribute": "palladium:flight_speed",
+            "icon": "minecraft:elytra",
             "title": "null",
-            "bar_color": "light_gray",
-            "hidden": false,
+            "bar_color": "white",
+            "hidden": true,
             "hidden_in_bar": true,
             "list_index": -1,
-            "gui_position": [
-                -1,
-                2
-            ],
+            "gui_position": "null",
+            "gui_frame_type": "task",
+            "description": "null",
+            "amount": 1.2,
+            "operation": 0,
+            "uuid": "aafe26ee-08c2-4f34-bd2c-09496393f999",
+            "conditions": {
+                "enabling": [
+                    {
+                        "type": "palladium:dimension",
+                        "dimension": "paradoxpower:the_inbetween"
+                    }
+                ],
+                "unlocking": [
+                    {
+                        "type": "palladium:ability_unlocked",
+                        "power": "null",
+                        "ability": "GUI_Inbetween_Flight_II_Unlock"
+                    }
+                ]
+            }
+        },
+        "Passive_Inbetween_Flight_Sprint_Speed_II": {
+            "type": "palladium:attribute_modifier",
+            "attribute": "palladium:flight_sprint_speed",
+            "icon": "minecraft:elytra",
+            "title": "null",
+            "bar_color": "white",
+            "hidden": true,
+            "hidden_in_bar": true,
+            "list_index": -1,
+            "gui_position": "null",
+            "gui_frame_type": "task",
+            "description": "null",
+            "amount": 4,
+            "operation": 0,
+            "uuid": "aafe26ee-08c2-4f34-bd2c-09496393f999",
+            "conditions": {
+                "enabling": [
+                    {
+                        "type": "palladium:dimension",
+                        "dimension": "paradoxpower:the_inbetween"
+                    }
+                ],
+                "unlocking": [
+                    {
+                        "type": "palladium:ability_unlocked",
+                        "power": "null",
+                        "ability": "GUI_Inbetween_Flight_II_Unlock"
+                    }
+                ]
+            }
+        },
+        "Passive_Inbetween_Flight_Flexibility": {
+            "type": "palladium:attribute_modifier",
+            "attribute": "palladium:flight_flexibility",
+            "icon": "minecraft:elytra",
+            "title": "null",
+            "bar_color": "white",
+            "hidden": true,
+            "hidden_in_bar": true,
+            "list_index": -1,
+            "gui_position": "null",
+            "gui_frame_type": "task",
+            "description": "null",
+            "amount": 1,
+            "operation": 0,
+            "uuid": "aafe26ee-08c2-4f34-bd2c-09496393f999",
+            "conditions": {
+                "enabling": [
+                    {
+                        "type": "palladium:dimension",
+                        "dimension": "paradoxpower:the_inbetween"
+                    }
+                ],
+                "unlocking": [
+                    {
+                        "type": "palladium:ability_unlocked",
+                        "power": "null",
+                        "ability": "GUI_Inbetween_Flight_I"
+                    }
+                ]
+            }
+        },
+        "Passive_Inbetween_Fall_Immunity": {
+            "type": "palladium:damage_immunity",
+            "icon": "minecraft:feather",
+            "title": "null",
+            "bar_color": "white",
+            "hidden": true,
+            "hidden_in_bar": true,
+            "list_index": -1,
+            "gui_position": "null",
             "gui_frame_type": "task",
             "description": "null",
             "damage_sources": [
@@ -267,6 +1695,223 @@
                         "dimension": "paradoxpower:the_inbetween"
                     }
                 ],
+                "unlocking": [
+                    {
+                        "type": "palladium:ability_unlocked",
+                        "power": "null",
+                        "ability": "GUI_Inbetween_Flight_I"
+                    }
+                ]
+            }
+        },
+        "Passive_Inbetween_Health_Regen": {
+            "type": "palladium:healing",
+            "icon": "minecraft:textures/mob_effect/regeneration.png",
+            "title": "null",
+            "bar_color": "white",
+            "hidden": true,
+            "hidden_in_bar": true,
+            "list_index": -1,
+            "gui_position": "null",
+            "gui_frame_type": "task",
+            "description": "null",
+            "frequency": 20,
+            "amount": 0.5,
+            "conditions": {
+                "enabling": [
+                    {
+                        "type": "palladium:dimension",
+                        "dimension": "paradoxpower:the_inbetween"
+                    }
+                ],
+                "unlocking": [
+                    {
+                        "type": "palladium:ability_unlocked",
+                        "power": "null",
+                        "ability": "GUI_Inbetween_Health_Regen_Unlock"
+                    }
+                ]
+            }
+        },
+        "Passive_Inbetween_Hunger_Regen": {
+            "type": "palladium:command",
+            "icon": "minecraft:textures/mob_effect/hunger.png",
+            "title": "null",
+            "bar_color": "white",
+            "hidden": true,
+            "hidden_in_bar": true,
+            "list_index": -1,
+            "gui_position": "null",
+            "gui_frame_type": "task",
+            "description": "null",
+            "first_tick_commands": [],
+            "last_tick_commands": [],
+            "commands": [
+                "effect give @s minecraft:saturation 1 0 true"
+            ],
+            "conditions": {
+                "enabling": [
+                    {
+                        "type": "palladium:dimension",
+                        "dimension": "paradoxpower:the_inbetween"
+                    },
+                    {
+                        "type": "palladium:interval",
+                        "active_ticks": 1,
+                        "disabled_ticks": 40
+                    }
+                ],
+                "unlocking": [
+                    {
+                        "type": "palladium:ability_unlocked",
+                        "power": "null",
+                        "ability": "GUI_Inbetween_Hunger_Regen_Unlock"
+                    }
+                ]
+            }
+        },
+        "Passive_Suffocation_Immunity": {
+            "type": "palladium:damage_immunity",
+            "icon": "minecraft:textures/mob_effect/water_breathing.png",
+            "title": "null",
+            "bar_color": "white",
+            "hidden": true,
+            "hidden_in_bar": true,
+            "list_index": -1,
+            "gui_position": "null",
+            "gui_frame_type": "task",
+            "description": "null",
+            "damage_sources": [
+                "paradoxpower:suffocation"
+            ],
+            "conditions": {
+                "enabling": [],
+                "unlocking": [
+                    {
+                        "type": "palladium:ability_unlocked",
+                        "power": "null",
+                        "ability": "GUI_Suffocation_Immunity_Unlock"
+                    }
+                ]
+            }
+        },
+        "Passive_NightVision_On": {
+            "type": "palladium:command",
+            "icon": "minecraft:textures/mob_effect/night_vision.png",
+            "title": "null",
+            "bar_color": "white",
+            "hidden": true,
+            "hidden_in_bar": true,
+            "list_index": -1,
+            "gui_position": "null",
+            "gui_frame_type": "task",
+            "description": "null",
+            "first_tick_commands": [],
+            "last_tick_commands": [],
+            "commands": [
+                "effect give @s minecraft:night_vision infinite 0 true",
+                "say giving nightvision"
+            ],
+            "conditions": {
+                "enabling": [
+                    {
+                        "type": "palladium:not",
+                        "conditions": [
+                            {
+                                "type": "palladium:has_effect",
+                                "effect": "minecraft:night_vision"
+                            }
+                        ]
+                    }
+                ],
+                "unlocking": [
+                    {
+                        "type": "palladium:ability_unlocked",
+                        "power": "null",
+                        "ability": "GUI_Senses_Nightvision_On"
+                    }
+                ]
+            }
+        },
+        "Passive_NightVision_Off": {
+            "type": "palladium:command",
+            "icon": "minecraft:textures/mob_effect/night_vision.png",
+            "title": "null",
+            "bar_color": "white",
+            "hidden": true,
+            "hidden_in_bar": true,
+            "list_index": -1,
+            "gui_position": "null",
+            "gui_frame_type": "task",
+            "description": "null",
+            "first_tick_commands": [],
+            "last_tick_commands": [],
+            "commands": [
+                "effect clear @s minecraft:night_vision",
+                "say clearing nightvision"
+            ],
+            "conditions": {
+                "enabling": [
+                    {
+                        "type": "palladium:has_effect",
+                        "effect": "minecraft:night_vision"
+                    }
+                ],
+                "unlocking": [
+                    {
+                        "type": "palladium:ability_unlocked",
+                        "power": "null",
+                        "ability": "GUI_Senses_Nightvision_Off"
+                    }
+                ]
+            }
+        },
+        "Passive_Entity_Detection": {
+            "type": "palladium:entity_glow",
+            "icon": "minecraft:textures/mob_effect/glowing.png",
+            "title": "null",
+            "bar_color": "white",
+            "hidden": true,
+            "hidden_in_bar": true,
+            "list_index": -1,
+            "gui_position": "null",
+            "gui_frame_type": "task",
+            "description": "null",
+            "mode": "others",
+            "color": "null",
+            "distance": 50,
+            "property_key": "null",
+            "property_value": "null",
+            "conditions": {
+                "enabling": [],
+                "unlocking": [
+                    {
+                        "type": "palladium:ability_unlocked",
+                        "power": "null",
+                        "ability": "GUI_Senses_Entity_Detection_On"
+                    }
+                ]
+            }
+        },
+        "Other_Init": {
+            "type": "palladium:command",
+            "icon": "minecraft:command_block",
+            "title": "null",
+            "bar_color": "white",
+            "hidden": true,
+            "hidden_in_bar": true,
+            "list_index": -1,
+            "gui_position": "null",
+            "gui_frame_type": "task",
+            "description": "null",
+            "first_tick_commands": [
+                "scoreboard objectives add paradoxpower.teleporter.damagewheel dummy",
+                "scoreboard players set @s paradoxpower.teleporter.damagewheel 0"
+            ],
+            "last_tick_commands": [],
+            "commands": [],
+            "conditions": {
+                "enabling": [],
                 "unlocking": []
             }
         }
