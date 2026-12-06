@@ -323,6 +323,6 @@ LevelEvents.tick(event => {
         if (entity.y >= minY) return;
 
         // Teleport to Overworld at the same X and Z coordinates
-        global.px.teleportTo(entity, entity.blockPosition().below(), entity.level, BlockPos(entity.x, targetY, entity.z), overworld, 1)
+        global.px.teleportTo(entity, entity.blockPosition().below(), entity.level, BlockPos(entity.x, targetY, entity.z), overworld, entity.getBbHeight() / 2)
     });
 });
