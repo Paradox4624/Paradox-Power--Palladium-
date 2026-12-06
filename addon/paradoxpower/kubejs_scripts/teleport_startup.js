@@ -138,9 +138,11 @@ global.px.teleportTo = function (entity, sourceBlock, sourceDim, destBlock, dest
 
     entity.teleportTo(destDim, destBlock.x + blockCenteringOffset, destBlock.y + blockYOffset, destBlock.z + blockCenteringOffset, [], entity.yaw, entity.pitch);
 
-    entity.server.scheduleInTicks(1, () => {
-        entity.sendData('paradoxpower_sync_dimension_change', {});
-    });
+    if (entity.isPlayer()) {
+        entity.server.scheduleInTicks(1, () => {
+            entity.sendData('paradoxpower_sync_dimension_change', {});
+        });
+    }
 
 
     //spawn paricles are source and destination
@@ -172,11 +174,16 @@ StartupEvents.registry('palladium:abilities', (event) => {
 
         .addProperty('range', 'float', 20, 'Max range of the teleport')
         .addProperty('swap', 'boolean', false, 'Swap with targetted entity')
+        .addProperty('energy_bar_name', 'string', "", 'Energy Bar to deduct energy from on successful teleport')
+        .addProperty('energy_bar_amount', 'integer', 0, 'Energy Amount to deduct on successful teleport')
 
         .firstTick((entity, entry, holder, enabled) => {
             if (!enabled || entity.level.isClientSide()) return; // Ability is not enabled, return early.
             let range = entry.getPropertyByName('range');
             let swap = entry.getPropertyByName('swap');
+            let energyBarName = entry.getPropertyByName('energy_bar_name');
+            let energyAmount = entry.getPropertyByName('energy_bar_amount');
+            let energyBar = holder.getEnergyBars().get(energyBarName)
 
             //reduce range to simulation distance if it exceeds it
             //hopfully will help with server/game load when teleporting around
@@ -184,17 +191,16 @@ StartupEvents.registry('palladium:abilities', (event) => {
 
             //cast the ray and try to get a hit. will go through liquids, but not through non solid blocks like grass.
             const hit = entity.rayTrace(range, false);
-            if (!hit) return;
 
             //get destination as block, even if target is an entity.
             let destBlock;
-            if (hit.entity) {
-                destBlock = hit.entity.blockPosition().below();
-            } else if (hit.block) {
+            if (!hit || hit.type == "MISS") {
+                return;
+            } else if (hit.type == "BLOCK") {
                 swap = false; //cant swap the block.
                 destBlock = hit.block.pos;
-            } else {
-                return;
+            } else if (hit.type == "ENTITY") {
+                destBlock = hit.entity.blockPosition().below();
             }
 
             //check destination block is clear, if not find a safe spot near it, if possible. if not possible, do nothing.
@@ -205,11 +211,124 @@ StartupEvents.registry('palladium:abilities', (event) => {
             if (swap === true) {
                 hit.entity.teleportTo(entity.x, entity.y, entity.z);
             }
-            global.px.teleportTo(entity, entity.blockPosition().below(), entity.level, destBlock, entity.level, 1)
+            global.px.teleportTo(entity, entity.blockPosition().below(), entity.level, destBlock, entity.level, entity.getBbHeight() / 2)
+
+            if (!energyBar || !energyAmount) return;
+            energyBar.add(0 - energyAmount);
+        });
+});
+
+StartupEvents.registry('palladium:abilities', (event) => {
+    event.create('paradoxpower:portal_destination_ray')
+        .icon(palladium.createItemIcon('minecraft:ender_pearl'))
+        .documentationDescription('Saves the target block (or block under entity) that the player is looking at for use with portals')
+
+        .addProperty('range', 'float', 20, 'Max range of the target')
+
+        .firstTick((entity, entry, holder, enabled) => {
+            if (!enabled || entity.level.isClientSide()) return; // Ability is not enabled, return early.
+            let range = entry.getPropertyByName('range');
+
+            //cast the ray and try to get a hit. will go through liquids, but not through non solid blocks like grass.
+            const hit = entity.rayTrace(range, false);
+
+            //get destination as block, even if target is an entity.
+            let destBlock;
+
+            if (!hit || hit.type == "MISS") {
+                return;
+            } else if (hit.type == "BLOCK") {
+                destBlock = hit.block.pos.relative(hit.facing);
+            } else if (hit.type == "ENTITY") {
+                destBlock = hit.entity.blockPosition()
+            }
+
+            let destY = destBlock.y;
+            let destX = destBlock.x;
+            let destZ = destBlock.z;
+            let destDim = entity.level.dimension.toString();
+
+            entity.persistentData.putDouble('paradoxpower_destX', destX);
+            entity.persistentData.putDouble('paradoxpower_destY', destY);
+            entity.persistentData.putDouble('paradoxpower_destZ', destZ);
+            entity.persistentData.putString('paradoxpower_destDim', destDim);
+            entity.tell('New portal destination set: ' + destX + " " + destY + " " + destZ + " " + destDim)
 
         });
 });
 
+StartupEvents.registry('palladium:abilities', (event) => {
+    event.create('paradoxpower:damage_aoe')
+        .icon(palladium.createItemIcon('minecraft:ender_pearl'))
+        .documentationDescription('Cause damage to hostile entities around the player')
+
+        .addProperty('radius', 'float', 3, 'Radius of the AoE')
+
+        .firstTick((entity, entry, holder, enabled) => {
+            if (!enabled) return;
+            let radius = entry.getPropertyByName('radius');
+        })
+
+        .tick((entity, entry, holder, enabled) => {
+            if (!enabled) return;
+            let radius = entry.getPropertyByName('radius');
+        })
+
+        .lastTick((entity, entry, holder, enabled) => {
+            if (!enabled) return;
+            let radius = entry.getPropertyByName('radius');
+        });
+});
+
+StartupEvents.registry('palladium:abilities', (event) => {
+    event.create('paradoxpower:damage_ranged_aoe')
+        .icon(palladium.createItemIcon('minecraft:ender_pearl'))
+        .documentationDescription('Cause damage to hostile entities around the target location')
+
+        .addProperty('radius', 'float', 3, 'Radius of the AoE')
+        .addProperty('range', 'float', 20, 'Max range of the AoE')
+
+        .firstTick((entity, entry, holder, enabled) => {
+            if (!enabled) return;
+            let radius = entry.getPropertyByName('radius');
+            let range = entry.getPropertyByName('range');
+        })
+
+        .tick((entity, entry, holder, enabled) => {
+            if (!enabled) return;
+            let radius = entry.getPropertyByName('radius');
+            let range = entry.getPropertyByName('range');
+        })
+
+        .lastTick((entity, entry, holder, enabled) => {
+            if (!enabled) return;
+            let radius = entry.getPropertyByName('radius');
+            let range = entry.getPropertyByName('range');
+        });
+});
+
+StartupEvents.registry('palladium:abilities', (event) => {
+    event.create('paradoxpower:damage_ultimate')
+        .icon(palladium.createItemIcon('minecraft:ender_pearl'))
+        .documentationDescription('Cause damage to hostile entities around the player and teleport them around')
+
+        .addProperty('radius', 'float', 50, 'Radius of the AoE')
+
+        .firstTick((entity, entry, holder, enabled) => {
+            if (!enabled) return;
+            let radius = entry.getPropertyByName('radius');
+        })
+
+        .tick((entity, entry, holder, enabled) => {
+            if (!enabled) return;
+            let radius = entry.getPropertyByName('radius');
+        })
+
+        .lastTick((entity, entry, holder, enabled) => {
+            if (!enabled) return;
+            let radius = entry.getPropertyByName('radius');
+        });
+});
 
 //todo: clean up addProperty's maybe creating new ones or just removing all of them. using minecraft built in particles limits the options that would work, so just hard coded atm
 StartupEvents.registry('palladium:abilities', (event) => {
@@ -300,7 +419,7 @@ StartupEvents.registry('palladium:abilities', (event) => {
                 entity.persistentData.putString('paradoxpower_lastvisiteddim', sourceDim.toString())
 
                 //teleport and put the player in creative flight to stop them moving/falling before they are loaded at their end
-                global.px.teleportTo(entity, entity.blockPosition().below(), entity.level, entity.blockPosition().below(), destDim, 1)
+                global.px.teleportTo(entity, entity.blockPosition().below(), entity.level, entity.blockPosition().below(), destDim, entity.getBbHeight() / 2)
                 entity.setMotion(0, 0, 0);
                 entity.hurtMarked = true
                 entity.abilities.flying = true;
@@ -315,7 +434,7 @@ StartupEvents.registry('palladium:abilities', (event) => {
 
                 let destDim = server.getLevel(entity.persistentData.getString("paradoxpower_lastvisiteddim"));
 
-                global.px.teleportTo(entity, entity.blockPosition().below(), entity.level, entity.blockPosition().below(), destDim, 1)
+                global.px.teleportTo(entity, entity.blockPosition().below(), entity.level, entity.blockPosition().below(), destDim, entity.getBbHeight() / 2)
 
             }
         })
