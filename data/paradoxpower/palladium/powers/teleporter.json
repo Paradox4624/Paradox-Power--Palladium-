@@ -4,6 +4,12 @@
     "background": "minecraft:textures/block/white_wool.png",
     "icon": "minecraft:ender_pearl",
     "gui_display_type": "tree",
+    "energy_bars": {
+        "teleporter_energy": {
+            "max": 10000,
+            "color": "#9900ff"
+        }
+    },
     "abilities": {
         "GUI_Teleporter": {
             "type": "palladium:dummy",
@@ -874,6 +880,8 @@
             "description": "Teleport to where you are looking.",
             "range": 500,
             "swap": true,
+            "energy_bar_name": "teleporter_energy",
+            "energy_bar_amount": 750,
             "conditions": {
                 "enabling": [
                     {
@@ -881,6 +889,11 @@
                         "cooldown": 5,
                         "key_type": "key_bind",
                         "needs_empty_hand": false
+                    },
+                    {
+                        "type": "palladium:energy_bar",
+                        "energy_bar": "teleporter_energy",
+                        "min": 750
                     }
                 ],
                 "unlocking": [
@@ -910,6 +923,8 @@
             "description": "Teleport to where you are looking.",
             "range": 500,
             "swap": false,
+            "energy_bar_name": "teleporter_energy",
+            "energy_bar_amount": 750,
             "conditions": {
                 "enabling": [
                     {
@@ -917,6 +932,11 @@
                         "cooldown": 5,
                         "key_type": "key_bind",
                         "needs_empty_hand": false
+                    },
+                    {
+                        "type": "palladium:energy_bar",
+                        "energy_bar": "teleporter_energy",
+                        "min": 750
                     }
                 ],
                 "unlocking": [
@@ -1053,6 +1073,10 @@
             "gui_position": "null",
             "gui_frame_type": "task",
             "description": "null",
+            "energy_bar_usage": {
+                "energy_bar": "teleporter_energy",
+                "amount": 30
+            },
             "conditions": {
                 "enabling": [
                     {
@@ -1061,6 +1085,21 @@
                         "key_type": "key_bind",
                         "needs_empty_hand": false,
                         "allow_scrolling_when_crouching": true
+                    },
+                    {
+                        "type": "palladium:energy_bar",
+                        "energy_bar": "teleporter_energy",
+                        "min": 30
+                    },
+                    {
+                        "type": "palladium:not",
+                        "conditions": [
+                            {
+                                "type": "palladium:ability_enabled",
+                                "power": "null",
+                                "ability": "Bar_Ultimate"
+                            }
+                        ]
                     }
                 ],
                 "unlocking": [
@@ -1097,6 +1136,10 @@
             "gui_position": "null",
             "gui_frame_type": "task",
             "description": "null",
+            "energy_bar_usage": {
+                "energy_bar": "teleporter_energy",
+                "amount": 30
+            },
             "conditions": {
                 "enabling": [
                     {
@@ -1104,6 +1147,21 @@
                         "cooldown": 0,
                         "key_type": "key_bind",
                         "needs_empty_hand": false
+                    },
+                    {
+                        "type": "palladium:energy_bar",
+                        "energy_bar": "teleporter_energy",
+                        "min": 30
+                    },
+                    {
+                        "type": "palladium:not",
+                        "conditions": [
+                            {
+                                "type": "palladium:ability_enabled",
+                                "power": "null",
+                                "ability": "Bar_Ultimate"
+                            }
+                        ]
                     }
                 ],
                 "unlocking": [
@@ -1140,6 +1198,10 @@
             "gui_position": "null",
             "gui_frame_type": "task",
             "description": "Open a portal to a target location.",
+            "energy_bar_usage": {
+                "energy_bar": "teleporter_energy",
+                "amount": 15
+            },
             "conditions": {
                 "enabling": [
                     {
@@ -1148,6 +1210,11 @@
                         "key_type": "key_bind",
                         "needs_empty_hand": false,
                         "allow_scrolling_when_crouching": true
+                    },
+                    {
+                        "type": "palladium:energy_bar",
+                        "energy_bar": "teleporter_energy",
+                        "min": 15
                     }
                 ],
                 "unlocking": [
@@ -1157,10 +1224,20 @@
                         "ability": "GUI_Portal_Unlock"
                     },
                     {
-                        "type": "palladium:not",
+                        "type": "palladium:or",
                         "conditions": [
                             {
-                                "type": "palladium:crouching"
+                                "type": "palladium:not",
+                                "conditions": [
+                                    {
+                                        "type": "palladium:crouching"
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "palladium:ability_enabled",
+                                "power": "null",
+                                "ability": "Bar_Portal"
                             }
                         ]
                     }
@@ -1168,7 +1245,7 @@
             }
         },
         "Bar_Portal_Target": {
-            "type": "palladium:dummy",
+            "type": "paradoxpower:portal_destination_ray",
             "icon": "minecraft:echo_shard",
             "title": "Save Portal Location",
             "bar_color": "white",
@@ -1178,6 +1255,7 @@
             "gui_position": "null",
             "gui_frame_type": "task",
             "description": "Save Portal Location",
+            "range": 500,
             "conditions": {
                 "enabling": [
                     {
@@ -1195,6 +1273,16 @@
                     },
                     {
                         "type": "palladium:crouching"
+                    },
+                    {
+                        "type": "palladium:not",
+                        "conditions": [
+                            {
+                                "type": "palladium:ability_enabled",
+                                "power": "null",
+                                "ability": "Bar_Portal"
+                            }
+                        ]
                     }
                 ]
             }
@@ -1210,6 +1298,10 @@
             "gui_position": "null",
             "gui_frame_type": "task",
             "description": "Teleport to/from The Inbetween.",
+            "energy_bar_usage": {
+                "energy_bar": "teleporter_energy",
+                "amount": 600
+            },
             "conditions": {
                 "enabling": [
                     {
@@ -1217,6 +1309,11 @@
                         "cooldown": 20,
                         "key_type": "key_bind",
                         "needs_empty_hand": false
+                    },
+                    {
+                        "type": "palladium:energy_bar",
+                        "energy_bar": "teleporter_energy",
+                        "min": 600
                     }
                 ],
                 "unlocking": [
@@ -1265,6 +1362,10 @@
             "gui_position": "null",
             "gui_frame_type": "task",
             "description": "Pinch the fabric of The Inbetween.",
+            "energy_bar_usage": {
+                "energy_bar": "teleporter_energy",
+                "amount": 750
+            },
             "conditions": {
                 "enabling": [
                     {
@@ -1272,6 +1373,11 @@
                         "cooldown": 10,
                         "key_type": "key_bind",
                         "needs_empty_hand": false
+                    },
+                    {
+                        "type": "palladium:energy_bar",
+                        "energy_bar": "teleporter_energy",
+                        "min": 750
                     }
                 ],
                 "unlocking": [
@@ -1306,6 +1412,10 @@
             "gui_position": "null",
             "gui_frame_type": "task",
             "description": "null",
+            "energy_bar_usage": {
+                "energy_bar": "teleporter_energy",
+                "amount": 50
+            },
             "conditions": {
                 "enabling": [
                     {
@@ -1313,6 +1423,11 @@
                         "cooldown": 0,
                         "key_type": "key_bind",
                         "needs_empty_hand": false
+                    },
+                    {
+                        "type": "palladium:energy_bar",
+                        "energy_bar": "teleporter_energy",
+                        "min": 30
                     }
                 ],
                 "unlocking": [
@@ -1809,8 +1924,7 @@
             "first_tick_commands": [],
             "last_tick_commands": [],
             "commands": [
-                "effect give @s minecraft:night_vision infinite 0 true",
-                "say giving nightvision"
+                "effect give @s minecraft:night_vision infinite 0 true"
             ],
             "conditions": {
                 "enabling": [
@@ -1847,8 +1961,7 @@
             "first_tick_commands": [],
             "last_tick_commands": [],
             "commands": [
-                "effect clear @s minecraft:night_vision",
-                "say clearing nightvision"
+                "effect clear @s minecraft:night_vision"
             ],
             "conditions": {
                 "enabling": [
@@ -1893,6 +2006,64 @@
                 ]
             }
         },
+        "Passive_Energy_Regen": {
+            "type": "palladium:dummy",
+            "icon": "minecraft:ender_pearl",
+            "title": "null",
+            "bar_color": "white",
+            "hidden": true,
+            "hidden_in_bar": true,
+            "list_index": -1,
+            "gui_position": "null",
+            "gui_frame_type": "task",
+            "description": "null",
+            "energy_bar_usage": {
+                "energy_bar": "teleporter_energy",
+                "amount": -10
+            },
+            "conditions": {
+                "enabling": [
+                    {
+                        "type": "palladium:energy_bar",
+                        "energy_bar": "teleporter_energy",
+                        "min": 0,
+                        "max": 10000
+                    }
+                ],
+                "unlocking": []
+            }
+        },
+        "Passive_Inbetween_Energy_Regen": {
+            "type": "palladium:dummy",
+            "icon": "minecraft:ender_pearl",
+            "title": "null",
+            "bar_color": "white",
+            "hidden": true,
+            "hidden_in_bar": true,
+            "list_index": -1,
+            "gui_position": "null",
+            "gui_frame_type": "task",
+            "description": "null",
+            "energy_bar_usage": {
+                "energy_bar": "teleporter_energy",
+                "amount": -55
+            },
+            "conditions": {
+                "enabling": [
+                    {
+                        "type": "palladium:dimension",
+                        "dimension": "paradoxpower:the_inbetween"
+                    },
+                    {
+                        "type": "palladium:energy_bar",
+                        "energy_bar": "teleporter_energy",
+                        "min": 0,
+                        "max": 10000
+                    }
+                ],
+                "unlocking": []
+            }
+        },
         "Other_Init": {
             "type": "palladium:command",
             "icon": "minecraft:command_block",
@@ -1912,6 +2083,83 @@
             "commands": [],
             "conditions": {
                 "enabling": [],
+                "unlocking": []
+            }
+        },
+        "Other_Toggles_Safty": {
+            "type": "palladium:command",
+            "icon": "minecraft:command_block",
+            "title": "null",
+            "bar_color": "white",
+            "hidden": true,
+            "hidden_in_bar": true,
+            "list_index": -1,
+            "gui_position": "null",
+            "gui_frame_type": "task",
+            "description": "Safty fix in case some glitch causes 2 of any of the toggles to be both unlocked at the same time.",
+            "first_tick_commands": [],
+            "last_tick_commands": [],
+            "commands": [
+                "ability lock @s paradoxpower:teleporter GUI_Swap_Off",
+                "ability lock @s paradoxpower:teleporter GUI_Senses_Nightvision_Off",
+                "ability lock @s paradoxpower:teleporter GUI_Senses_Entity_Detection_Off"
+            ],
+            "conditions": {
+                "enabling": [
+                    {
+                        "type": "palladium:crouching"
+                    },
+                    {
+                        "type": "palladium:or",
+                        "conditions": [
+                            {
+                                "type": "palladium:and",
+                                "conditions": [
+                                    {
+                                        "type": "palladium:ability_unlocked",
+                                        "power": "null",
+                                        "ability": "GUI_Swap_On"
+                                    },
+                                    {
+                                        "type": "palladium:ability_unlocked",
+                                        "power": "null",
+                                        "ability": "GUI_Swap_Off"
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "palladium:and",
+                                "conditions": [
+                                    {
+                                        "type": "palladium:ability_unlocked",
+                                        "power": "null",
+                                        "ability": "GUI_Senses_Nightvision_On"
+                                    },
+                                    {
+                                        "type": "palladium:ability_unlocked",
+                                        "power": "null",
+                                        "ability": "GUI_Senses_Nightvision_Off"
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "palladium:and",
+                                "conditions": [
+                                    {
+                                        "type": "palladium:ability_unlocked",
+                                        "power": "null",
+                                        "ability": "GUI_Senses_Entity_Detection_On"
+                                    },
+                                    {
+                                        "type": "palladium:ability_unlocked",
+                                        "power": "null",
+                                        "ability": "GUI_Senses_Entity_Detection_Off"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ],
                 "unlocking": []
             }
         }
